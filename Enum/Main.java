@@ -1,0 +1,33 @@
+package java_essentials.Enum;
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        /* Example Usage of Enums */
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Please enter a day of the week:");
+        String response = sc.nextLine().toUpperCase();
+
+        try {
+            Day day = Day.valueOf(response);
+
+            switch(day){
+                case MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY ->
+                    System.out.println("It is a weekday!");
+                case SATURDAY, SUNDAY, HUMPDAY ->
+                    System.out.println("It is the weekend!");
+            }
+
+            System.out.println("Day number: " + day.getDayNumber());
+
+        } catch(IllegalArgumentException e) {
+            System.out.println("Please enter a valid day!");
+        }
+
+        sc.close();
+    }
+}
